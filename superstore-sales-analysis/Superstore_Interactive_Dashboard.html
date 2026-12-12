@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Superstore | Sales Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+:root{--navy:#1f3552;--ink:#192637;--muted:#64748b;--bg:#f3f6fa;--card:#fff;--blue:#3976b9;--line:#e5eaf1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;padding:28px 5vw}
+header h1{margin:0 0 7px;font-size:27px}header p{margin:0;color:#dbe6f2;font-size:14px}
+main{max-width:1380px;margin:24px auto;padding:0 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:17px}
+.kpi,.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 3px 12px rgba(23,42,66,.04)}
+.kpi span{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}.kpi strong{font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel h2{font-size:16px;margin:0 0 14px}.wide{grid-column:1/-1}
+.canvas-wrap{height:310px;position:relative}.wide .canvas-wrap{height:340px}
+.insight{margin:18px 0;padding:17px 19px;background:#e9f0f8;border-left:4px solid var(--blue);border-radius:8px;line-height:1.55;font-size:14px}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.canvas-wrap,.wide .canvas-wrap{height:280px}header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><h1>Sample Superstore — Sales Dashboard</h1><p>Retail sales and profitability overview | 2014–2017 | 9,994 records</p></header>
+<main>
+<section class="kpis">
+<div class="kpi"><span>Total Sales</span><strong>$2,297,201</strong></div>
+<div class="kpi"><span>Total Profit</span><strong>$286,397</strong></div>
+<div class="kpi"><span>Profit Margin</span><strong>12.47%</strong></div>
+<div class="kpi"><span>Orders</span><strong>5,009</strong></div>
+<div class="kpi"><span>Customers</span><strong>793</strong></div>
+<div class="kpi"><span>Loss-making Orders</span><strong>1,022</strong></div>
+</section>
+<section class="grid">
+<div class="panel wide"><h2>Monthly Sales Trend</h2><div class="canvas-wrap"><canvas id="monthly"></canvas></div></div>
+<div class="panel"><h2>Sales by Category</h2><div class="canvas-wrap"><canvas id="category"></canvas></div></div>
+<div class="panel"><h2>Sales by Region</h2><div class="canvas-wrap"><canvas id="region"></canvas></div></div>
+<div class="panel wide"><h2>Profit by Sub-Category</h2><div class="canvas-wrap"><canvas id="subcategory"></canvas></div></div>
+<div class="panel"><h2>Sales by Customer Segment</h2><div class="canvas-wrap"><canvas id="segment"></canvas></div></div>
+</section>
+<div class="insight"><b>Key observations:</b> Technology generated the highest category sales and profit. West led regional sales and profit. Tables recorded the largest sub-category loss (-$17,725.48). Consumer was the largest customer segment by sales. These findings describe the dataset and do not establish the causes behind the results.</div>
+</main>
+<footer>Prepared from the Sample - Superstore.csv dataset supplied for this project. Charts are interactive; hover over data points for values.</footer>
+<script>
+const months=['2014-01','2014-02','2014-03','2014-04','2014-05','2014-06','2014-07','2014-08','2014-09','2014-10','2014-11','2014-12','2015-01','2015-02','2015-03','2015-04','2015-05','2015-06','2015-07','2015-08','2015-09','2015-10','2015-11','2015-12','2016-01','2016-02','2016-03','2016-04','2016-05','2016-06','2016-07','2016-08','2016-09','2016-10','2016-11','2016-12','2017-01','2017-02','2017-03','2017-04','2017-05','2017-06','2017-07','2017-08','2017-09','2017-10','2017-11','2017-12'];
+const monthlySales=[14236.90,4519.89,55691.01,28295.35,23648.29,34595.13,33946.39,27909.47,81777.35,31453.39,78628.72,69545.62,18174.08,11951.41,38726.25,34195.21,30131.69,24797.29,28765.33,36898.33,64595.92,31404.92,75972.56,74919.52,18542.49,22978.82,51715.88,38750.04,56987.73,40344.53,39261.96,31115.37,73410.02,59687.75,79411.97,96999.04,43971.37,20301.13,58872.35,36521.54,44261.11,52981.73,45264.42,63120.89,87866.65,77776.92,118447.83,83829.32];
+const colors=['#3976b9','#e29b48','#4f9b83','#8f78b8','#d36c62'];
+const money={beginAtZero:true,ticks:{callback:v=>'$'+Number(v).toLocaleString()}};
+new Chart(document.getElementById('monthly'),{type:'line',data:{labels:months,datasets:[{label:'Sales',data:monthlySales,borderColor:colors[0],backgroundColor:'rgba(57,118,185,.12)',fill:true,tension:.25,pointRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:money,x:{ticks:{maxTicksLimit:12}}}}});
+new Chart(document.getElementById('category'),{type:'bar',data:{labels:['Furniture','Office Supplies','Technology'],datasets:[{label:'Sales',data:[741999.80,719047.03,836154.03],backgroundColor:colors.slice(0,3)}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:money}}});
+new Chart(document.getElementById('region'),{type:'bar',data:{labels:['Central','East','South','West'],datasets:[{label:'Sales',data:[501239.89,678781.24,391721.91,725457.82],backgroundColor:colors[0]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:money}}});
+new Chart(document.getElementById('subcategory'),{type:'bar',data:{labels:['Tables','Bookcases','Supplies','Fasteners','Machines','Labels','Art','Envelopes','Furnishings','Appliances','Storage','Chairs','Binders','Paper','Accessories','Phones','Copiers'],datasets:[{label:'Profit',data:[-17725.48,-3472.56,-1189.10,949.52,3384.76,5546.25,6527.79,6964.18,13059.14,18138.01,21278.83,26590.17,30221.76,34053.57,41936.64,44515.73,55617.82],backgroundColor:['#cb6b63','#cb6b63','#cb6b63','#4f9b83','#4f9b83','#4f9b83','#4f9b83','#4f9b83','#4f9b83','#4f9b83','#4f9b83','#4f9b83','#4f9b83','#4f9b83','#4f9b83','#4f9b83','#4f9b83']}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>'$'+Number(v).toLocaleString()}}}}});
+new Chart(document.getElementById('segment'),{type:'doughnut',data:{labels:['Consumer','Corporate','Home Office'],datasets:[{data:[1161401.35,706146.37,429653.15],backgroundColor:colors.slice(0,3)}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.label+': $'+Number(c.raw).toLocaleString()}}}}});
+</script>
+</body></html>
